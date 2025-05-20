@@ -1,0 +1,30 @@
+services:
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - laravel-dev
+
+  database:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    networks:
+      - laravel-dev
+
+  redis:
+    image: redis:alpine
+    networks:
+      - laravel-dev
+
+networks:
+  laravel-dev:
+      name: laravel-dev
+      driver: bridge
